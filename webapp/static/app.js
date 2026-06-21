@@ -179,7 +179,7 @@ async function loadMatches(offset) {
 
 async function loadProfile() {
   const me = await api("GET", "/api/me");
-  const MAX = 670;
+  const MAX = 980;
   const completion = Math.round(100 * (MAX - me.need_count) / MAX);
   const card = document.getElementById("profile-card");
   card.innerHTML = `

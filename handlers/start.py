@@ -2,6 +2,7 @@ from telegram import Update
 from telegram.ext import ContextTypes, ConversationHandler, CommandHandler, MessageHandler, filters
 
 import database as db
+from config import MAX_STICKER
 from keyboards import main_menu
 
 WAITING_CITY = 1
@@ -70,7 +71,7 @@ async def cmd_help(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         "`5` — одна наклейка\n"
         "`1-10` — диапазон\n"
         "`1, 5-8, 12` — несколько через запятую\n\n"
-        "Номера наклеек: 1–670",
+        f"Номера наклеек: 1–{MAX_STICKER}",
         parse_mode="Markdown",
         reply_markup=main_menu(),
     )
