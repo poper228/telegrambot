@@ -3,6 +3,7 @@ from telegram import Update
 from telegram.ext import ContextTypes, MessageHandler, CallbackQueryHandler, filters
 
 import database as db
+from ad_sender import maybe_send_ad
 from config import MATCHES_PAGE_SIZE
 from keyboards import main_menu, matches_pagination
 from sticker_parser import format_sticker_list
@@ -56,6 +57,7 @@ async def open_search(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = update.effective_user
     await db.upsert_user(user.id, user.username, user.first_name)
     await _show_matches(update, user.id, offset=0)
+    await maybe_send_ad(ctx.bot, user.id)
 
 
 async def search_page_callback(update: Update, ctx: ContextTypes.DEFAULT_TYPE):

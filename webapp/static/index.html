@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panini 2026</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>⚽ Panini 2026</h1>
+      <div id="user-info" class="subtitle"></div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="have">📦 Дубли</button>
+      <button class="tab" data-tab="need">🎯 Нужны</button>
+      <button class="tab" data-tab="matches">🔍 Обмен</button>
+      <button class="tab" data-tab="profile">👤 Профиль</button>
+    </nav>
+
+    <!-- HAVE tab -->
+    <section id="tab-have" class="tab-content active">
+      <div class="sticker-list-header">
+        <span id="have-summary" class="summary">Загрузка…</span>
+        <button class="btn-clear" id="clear-have">Очистить</button>
+      </div>
+      <div class="chip-display" id="have-chips"></div>
+      <div class="input-row">
+        <input id="have-input" type="text" placeholder="1-10, 15, 20-25…" />
+        <button class="btn-add" id="have-add">＋ Добавить</button>
+        <button class="btn-remove" id="have-remove">－ Убрать</button>
+      </div>
+      <div class="hint">Вводи диапазонами: 1-10, 15, 20-25</div>
+    </section>
+
+    <!-- NEED tab -->
+    <section id="tab-need" class="tab-content">
+      <div class="sticker-list-header">
+        <span id="need-summary" class="summary">Загрузка…</span>
+        <button class="btn-clear" id="clear-need">Очистить</button>
+      </div>
+      <div class="chip-display" id="need-chips"></div>
+      <div class="input-row">
+        <input id="need-input" type="text" placeholder="1-10, 15, 20-25…" />
+        <button class="btn-add" id="need-add">＋ Добавить</button>
+        <button class="btn-remove" id="need-remove">－ Убрать</button>
+      </div>
+      <div class="hint">Вводи диапазонами: 1-10, 15, 20-25</div>
+    </section>
+
+    <!-- MATCHES tab -->
+    <section id="tab-matches" class="tab-content">
+      <div id="matches-header" class="summary">Загрузка…</div>
+      <div id="matches-list"></div>
+      <div id="matches-pagination" class="pagination"></div>
+    </section>
+
+    <!-- PROFILE tab -->
+    <section id="tab-profile" class="tab-content">
+      <div id="profile-card" class="profile-card">Загрузка…</div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
